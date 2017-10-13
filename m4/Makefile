@@ -26,6 +26,7 @@ LSRCFILES = \
 	package_unistring.m4 \
 	package_utilies.m4 \
 	package_uuiddev.m4 \
+	package_ini_config.m4 \
 	multilib.m4 \
 	$(CONFIGURE)
 

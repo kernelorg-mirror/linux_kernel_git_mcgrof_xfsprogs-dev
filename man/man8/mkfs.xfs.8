@@ -83,6 +83,35 @@ and
 .B \-l internal \-l size=10m
 are equivalent.
 .PP
+An optional XFS configuration directory
+.B mkfs.xfs.d (5)
+can be used to help fine tune default parameters which can be used when calling
+.B mkfs.xfs (8),
+the default configuration file,
+.I /etc/mkfs.xfs.d/default
+will always be looked for first. You can override the configuration file type
+to look for by using the
+.I -T
+parameter and secifying the type. For instance,
+.B mkfs.xfs -T experimental -f /dev/sda
+will use the configuration file
+.B /etc/mkfs.xfs.d/experimental.
+Alternatively you can set and use the
+.I MKFS_XFS_CONFIG
+environment variable to
+override the full path of the configuration file to use for
+.B mkfs.xfs (8).
+Command line arguments directly passed to
+.B mkfs.xfs (8)
+will always override parameters set on the configuration file used.
+If you use -T or set the MKFS_XFS_CONFIG environment variable the configuration
+file specified must be present. Read
+.B mkfs.xfs.d (5)
+to get an idea of the current default parameters set and the parameters you
+can override, as they are a smaller subset of the parameters you can set through
+the command line interface to
+.B mkfs.xfs (8).
+.PP
 In the descriptions below, sizes are given in sectors, bytes, blocks,
 kilobytes, megabytes, gigabytes, etc.
 Sizes are treated as hexadecimal if prefixed by 0x or 0X,
@@ -122,6 +151,10 @@ when parameters are quantified in those units.
 Many feature options allow an optional argument of 0 or 1, to explicitly
 disable or enable the functionality.
 .SH OPTIONS
+.TP
+.BI \-T " configuration-file-type"
+Override the default configuration file type to be used under
+.B mkfs.xfs.d (5).
 .TP
 .BI \-b " block_size_options"
 This option specifies the fundamental block size of the filesystem.
@@ -923,6 +956,7 @@ Prints the version number and exits.
 .SH SEE ALSO
 .BR xfs (5),
 .BR mkfs (8),
+.BR mkfs.xfs.d (5),
 .BR mount (8),
 .BR xfs_info (8),
 .BR xfs_admin (8).
