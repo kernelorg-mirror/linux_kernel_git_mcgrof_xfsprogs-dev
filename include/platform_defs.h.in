@@ -32,10 +32,25 @@
 #include <unistd.h>
 #include <pthread.h>
 #include <ctype.h>
+#include <pwd.h>
 #include <sys/types.h>
+#include <sys/prctl.h>
+#include <sys/stat.h>
 #include <limits.h>
 #include <stdbool.h>
 #include <libgen.h>
+#include <semaphore.h>
+
+#define HAVE_STDLIB_H
+#define HAVE_UNISTD_H
+#define HAVE_PWD_H
+#define HAVE_FCNTL
+#define HAVE_SYS_PRCTL_H
+#define HAVE_SYS_TYPES_H
+#define HAVE_STAT
+#define HAVE_SEMAPHORE_H
+#define HAVE_SEM_INIT /* sem_init() */
+#define HAVE_GETWUID_R /* provided by unistd.h, getuid() */
 
 typedef struct filldir		filldir_t;
 

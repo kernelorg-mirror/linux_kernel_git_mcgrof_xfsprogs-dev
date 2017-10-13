@@ -275,6 +275,22 @@ AC_DEFUN([AC_HAVE_MREMAP],
   ])
 
 #
+# Check if we have the secure_getenv() call
+#
+AC_DEFUN([AC_HAVE_SECURE_GETENV],
+  [ AC_MSG_CHECKING([for secure_getenv])
+    AC_TRY_COMPILE([
+#define _GNU_SOURCE
+#include <stdlib.h>
+    ], [
+	secure_getenv(0);
+    ],	have_secure_getenv=yes
+	AC_MSG_RESULT(yes),
+	AC_MSG_RESULT(no))
+    AC_SUBST(have_secure_getenv)
+  ])
+
+#
 # Check if we need to override the system struct fsxattr with
 # the internal definition.  This /only/ happens if the system
 # actually defines struct fsxattr /and/ the system definition

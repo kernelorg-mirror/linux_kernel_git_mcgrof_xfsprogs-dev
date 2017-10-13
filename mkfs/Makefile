@@ -8,8 +8,10 @@ include $(TOPDIR)/include/builddefs
 LTCOMMAND = mkfs.xfs
 
 HFILES =
-CFILES = proto.c xfs_mkfs.c
+PROFILE_C := profile.c prof_err.c error_message.c et_name.c profile_helpers.c
+CFILES = proto.c xfs_mkfs.c $(PROFILE_C)
 
+LCFLAGS += -include platform_defs.h
 LLDLIBS += $(LIBXFS) $(LIBXCMD) $(LIBFROG) $(LIBRT) $(LIBPTHREAD) $(LIBBLKID) \
 	$(LIBUUID)
 LTDEPENDENCIES += $(LIBXFS) $(LIBXCMD) $(LIBFROG)
